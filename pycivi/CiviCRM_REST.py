@@ -157,7 +157,7 @@ class CiviCRM_REST(CiviCRM):
         if reply.history:
             msg += "\nWe were redirected to: {}".format(reply.history[-1].url)
             raise CiviAPIException(msg)
-        elif not reply.status_code in [200, 403]:
+        elif not reply.status_code in [200, 403, 500]:
             msg += "\nError code was: {}".format(reply.status_code)
             raise CiviAPIException(msg)
 
